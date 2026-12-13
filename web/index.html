@@ -7,25 +7,31 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #040711;
-      --glass: rgba(11, 18, 34, 0.72);
-      --border: rgba(148, 163, 184, 0.16);
+      --bg: #03060f;
+      --surface: rgba(12, 19, 36, 0.72);
+      --surface-strong: rgba(10, 15, 30, 0.9);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hi: rgba(56, 189, 248, 0.45);
       --text: #f8fafc;
       --muted: #94a3b8;
       --cyan: #22d3ee;
+      --blue: #3b82f6;
       --emerald: #10b981;
-      --rose: #f43f5e;
       --amber: #f59e0b;
+      --rose: #f43f5e;
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      min-height: 100vh;
       background: var(--bg);
       color: var(--text);
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
       overflow-x: hidden;
     }
+
     #bg3d {
       position: fixed;
       inset: 0;
@@ -34,549 +40,940 @@
       z-index: 0;
       pointer-events: none;
     }
-    .shell {
+
+    .aurora-glow {
+      position: fixed;
+      top: -22vh;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120vw;
+      height: 60vh;
+      background: radial-gradient(ellipse at center, rgba(34, 211, 238, 0.14), rgba(59, 130, 246, 0.06) 45%, transparent 72%);
+      filter: blur(40px);
+      z-index: 0;
+      pointer-events: none;
+      transition: background 0.6s ease;
+    }
+
+    .container {
       position: relative;
       z-index: 2;
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 24px 18px 40px;
+      padding: 20px 20px 72px;
       display: grid;
-      gap: 18px;
+      gap: 28px;
     }
-    .glass {
-      background: var(--glass);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
-    }
-    .topbar {
-      padding: 18px 22px;
+
+    /* Glass Nav */
+    .navbar {
+      position: sticky;
+      top: 14px;
+      z-index: 20;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 14px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: rgba(7, 11, 22, 0.78);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .pulse-orb {
-      width: 14px; height: 14px; border-radius: 50%;
-      background: var(--cyan); box-shadow: 0 0 18px var(--cyan);
+
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.02em; font-size: 16px; }
+    .brand-dot {
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--cyan); box-shadow: 0 0 14px var(--cyan);
       transition: background 0.35s ease, box-shadow 0.35s ease;
     }
-    h1 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
-    .sub { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
-    .nav-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pill-tab {
-      padding: 9px 16px; border-radius: 999px; border: 1px solid var(--border);
-      background: rgba(255,255,255,0.04); color: #cbd5e1; font-weight: 600; font-size: 13px;
-      cursor: pointer; transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .nav-link {
+      padding: 7px 14px;
+      border-radius: 999px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s ease, color 0.2s ease;
     }
-    .pill-tab:hover { transform: translateY(-1px); border-color: rgba(34,211,238,0.45); }
-    .pill-tab.active { background: linear-gradient(135deg, #06b6d4, #3b82f6); border-color: transparent; color: #04101d; }
+    .nav-link:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
+    .nav-cta {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #03101d;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
 
-    .hero-grid {
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(20px) saturate(145%);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    }
+    .tilt-card:hover { border-color: rgba(34, 211, 238, 0.3); }
+
+    /* Hero */
+    .hero {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 18px;
-      align-items: stretch;
-    }
-    @media (max-width: 860px) {
-      .hero-grid { grid-template-columns: 1fr; }
-    }
-    .card { padding: 20px; }
-    .stage-3d {
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 24px;
+      align-items: center;
+      padding: 28px;
       position: relative;
-      min-height: 290px;
+      overflow: hidden;
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 22px; }
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      color: #67e8f9; font-size: 12px; font-weight: 700; letter-spacing: 0.03em;
+    }
+    .hero h1 {
+      margin: 14px 0 12px;
+      font-size: clamp(30px, 4.2vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+    .grad-text {
+      background: linear-gradient(120deg, #f8fafc 15%, #22d3ee 55%, #60a5fa 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 15.5px;
+      max-width: 56ch;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      padding: 12px 22px; border-radius: 12px; border: none;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #04111f; font-weight: 800; font-size: 14px; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 12px 30px rgba(34, 211, 238, 0.24);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(34, 211, 238, 0.35); }
+    .btn-ghost {
+      padding: 12px 20px; border-radius: 12px;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.04);
+      color: #e2e8f0; font-weight: 600; font-size: 14px; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.22); }
+
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px;
+    }
+    .stat-pill {
+      padding: 10px 12px; border-radius: 12px;
+      background: rgba(4, 7, 17, 0.65); border: 1px solid var(--border);
+    }
+    .stat-pill strong { display: block; font-size: 17px; color: #f8fafc; }
+    .stat-pill span { font-size: 11.5px; color: var(--muted); }
+
+    .radar-box {
+      position: relative;
+      border-radius: 16px;
+      background: radial-gradient(circle at center, rgba(14, 116, 144, 0.18), rgba(4, 7, 17, 0.85));
+      border: 1px solid var(--border);
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
+      gap: 8px;
     }
     #shieldCanvas {
       width: 100%;
-      height: 235px;
+      height: 310px;
       display: block;
       cursor: grab;
     }
     #shieldCanvas:active { cursor: grabbing; }
-    .stage-hud {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-      font-size: 12.5px;
+    .radar-hud {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; padding-top: 8px; border-top: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
-    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 5px; }
-    textarea, select, input[type="text"], input[type="number"] {
-      width: 100%;
-      background: rgba(4, 7, 17, 0.82);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 13px;
-      font: inherit;
-      font-size: 13.5px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    /* Section Headers */
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+    .sec-head h2 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+    .sec-head p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+
+    /* Interactive Threat Lab + Phone Mockup */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .lab-grid { grid-template-columns: 1fr; } }
+
+    .card { padding: 22px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 12px 0 6px; font-weight: 600; }
+    textarea, select {
+      width: 100%; background: rgba(4, 7, 17, 0.86); color: var(--text);
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+      font: inherit; font-size: 13.5px; transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     textarea:focus, select:focus {
-      outline: none;
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
+      outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
     }
-    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .chip {
-      padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
       border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: #e2e8f0;
-      cursor: pointer; transition: transform 0.15s ease, background 0.15s ease;
+      cursor: pointer; transition: all 0.16s ease;
     }
-    .chip:hover { transform: translateY(-1px); background: rgba(34, 211, 238, 0.16); border-color: var(--cyan); }
-    .btn-primary {
-      margin-top: 14px;
-      width: 100%;
-      padding: 12px 18px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #06b6d4, #2563eb);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(6, 182, 212, 0.25);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    .chip:hover, .chip.active {
+      background: rgba(34, 211, 238, 0.18); border-color: var(--cyan); color: #fff; transform: translateY(-1px);
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(6, 182, 212, 0.35); }
 
-    .result-banner {
+    /* Realistic Phone Shield Mockup */
+    .phone-frame {
+      background: linear-gradient(160deg, #111827, #050814);
+      border: 2px solid rgba(255,255,255,0.14);
+      border-radius: 30px;
+      padding: 14px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+    }
+    .phone-notch {
+      width: 96px; height: 18px; margin: 0 auto 12px;
+      background: #02040a; border-radius: 999px;
+    }
+    .phone-screen {
+      background: #0b141a;
+      border-radius: 20px;
+      padding: 14px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .wa-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 12.5px; font-weight: 700;
+    }
+    .wa-bubble {
+      background: #1f2c34;
+      padding: 11px 13px;
+      border-radius: 12px 12px 12px 2px;
+      font-size: 12.5px;
+      color: #e9edef;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .shield-overlay {
+      border-radius: 14px;
+      padding: 14px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--rose);
       display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 18px;
-      align-items: center;
-      padding: 18px;
+      gap: 10px;
+      transition: border-color 0.3s ease;
     }
-    .ring-wrap { position: relative; width: 96px; height: 96px; display: grid; place-items: center; }
-    .ring-wrap svg { width: 96px; height: 96px; transform: rotate(-90deg); }
-    .ring-score { position: absolute; font-size: 22px; font-weight: 800; }
-    .trigger-item {
-      padding: 12px 14px;
-      border-radius: 12px;
+    .shield-top { display: flex; align-items: center; gap: 12px; }
+    .ring-wrap { position: relative; width: 64px; height: 64px; display: grid; place-items: center; flex-shrink: 0; }
+    .ring-wrap svg { width: 64px; height: 64px; transform: rotate(-90deg); }
+    .ring-num { position: absolute; font-size: 16px; font-weight: 800; }
+
+    .trigger-card {
+      padding: 11px 13px;
+      border-radius: 10px;
       background: rgba(4, 7, 17, 0.72);
-      border-left: 4px solid var(--rose);
-      margin-top: 10px;
+      border-left: 3px solid var(--rose);
+      margin-top: 8px;
+      font-size: 13px;
     }
 
-    .view-panel { display: none; gap: 18px; animation: fadeSlide 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
-    .view-panel.active { display: grid; }
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* Bento Capabilities */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
     }
+    .bento-item { padding: 20px; }
+    .bento-tag {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--cyan); margin-bottom: 6px;
+    }
+    .bento-item h3 { margin: 0 0 6px; font-size: 16px; }
+    .bento-item p { margin: 0; font-size: 13.5px; color: var(--muted); }
 
-    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-    .kpi-box { background: rgba(4, 7, 17, 0.72); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
-    .kpi-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-    .kpi-num { font-size: 21px; font-weight: 800; margin-top: 4px; }
-    .slider-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    /* Revenue Simulator */
+    .slider-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
     input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
-    #econSvg { width: 100%; height: 240px; background: rgba(4, 7, 17, 0.72); border: 1px solid var(--border); border-radius: 12px; margin-top: 14px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 16px; }
+    .kpi {
+      background: rgba(4, 7, 17, 0.76); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px;
+    }
+    .kpi-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-val { font-size: 22px; font-weight: 800; margin-top: 4px; }
+    #econSvg {
+      width: 100%; height: 250px; margin-top: 16px;
+      background: rgba(4, 7, 17, 0.76); border: 1px solid var(--border); border-radius: 14px;
+    }
+
+    /* API Showcase */
+    pre {
+      margin: 0; padding: 14px; border-radius: 12px; background: #040711;
+      border: 1px solid var(--border); overflow-x: auto; font-size: 12.5px;
+      color: #a5f3fc; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
   </style>
 </head>
 <body>
   <canvas id="bg3d"></canvas>
+  <div class="aurora-glow" id="auroraGlow"></div>
 
-  <div class="shell">
-    <header class="glass topbar">
+  <div class="container">
+    <nav class="navbar">
       <div class="brand">
-        <div class="pulse-orb" id="orbDot"></div>
-        <div>
-          <h1>Kavach3D AI</h1>
-          <p class="sub">Real-Time Digital Arrest, Fake UPI &amp; Phishing Defense Engine for India</p>
+        <span class="brand-dot" id="navOrb"></span>
+        <span>Kavach3D AI</span>
+      </div>
+      <div class="nav-links">
+        <a class="nav-link" href="#lab">Threat Lab</a>
+        <a class="nav-link" href="#architecture">Defense Layers</a>
+        <a class="nav-link" href="#revenue">₹ Revenue Model</a>
+        <a class="nav-link" href="#api">API</a>
+        <a class="nav-cta" href="https://github.com/Naitik77-ai/kavach3d-ai" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="glass hero reveal visible">
+      <div>
+        <span class="eyebrow">INDIA CYBER-SHIELD • 60FPS 3D DEFENSE STUDIO</span>
+        <h1>Stop <span class="grad-text">Digital Arrest &amp; Fake UPI</span> Scams Before One Tap.</h1>
+        <p class="hero-p">
+          Built for busy professionals, parents, and merchants across India. Kavach3D inspects suspicious WhatsApp calls,
+          CBI/TRAI extortion scripts, lookalike KYC links, and <code>upi://</code> collect traps in milliseconds—backed by an interactive 3D threat radar and B2C/B2B ₹ revenue engine.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#lab">Launch Live 3D Scanner</a>
+          <a class="btn-ghost" href="#revenue">Explore ₹ Profit Model</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-pill"><strong>6 Detectors</strong><span>India-specific fraud patterns</span></div>
+          <div class="stat-pill"><strong>&lt; 15 ms</strong><span>Real-time URL &amp; UPI inspection</span></div>
+          <div class="stat-pill"><strong>1930 Ready</strong><span>Instant cybercrime action card</span></div>
         </div>
       </div>
-      <nav class="nav-pills">
-        <button class="pill-tab active" data-view="scanner">3D Threat Shield</button>
-        <button class="pill-tab" data-view="revenue">₹ Revenue &amp; Profit Model</button>
-      </nav>
-    </header>
 
-    <!-- View 1: 3D Threat Scanner -->
-    <section class="view-panel active" id="view-scanner">
-      <div class="hero-grid">
-        <div class="glass card">
-          <h3 style="margin:0 0 4px;">Inspect Suspicious Call, SMS, WhatsApp or UPI Link</h3>
-          <p class="sub">Detects Digital Arrest scams, UPI PIN/Collect traps, KYC phishing, and remote-access APK frauds.</p>
+      <div class="radar-box tilt-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+          <span style="color:var(--cyan);font-weight:700;letter-spacing:0.06em;">3D HOLOGRAPHIC SHIELD</span>
+          <span style="color:var(--muted);">Drag to rotate</span>
+        </div>
+        <canvas id="shieldCanvas"></canvas>
+        <div class="radar-hud">
+          <span id="hudEngine">ENGINE: READY</span>
+          <span id="hudThreat" style="color:var(--emerald);font-weight:700;">SHIELD STANDBY</span>
+        </div>
+      </div>
+    </section>
 
-          <label for="channel">Source Channel</label>
+    <!-- Interactive Threat Lab -->
+    <section id="lab" class="reveal">
+      <div class="sec-head" style="margin-bottom:14px;">
+        <div>
+          <h2>Interactive Scam &amp; UPI Threat Lab</h2>
+          <p>Test real Indian fraud scenarios or paste any suspicious SMS, WhatsApp forward, or payment link.</p>
+        </div>
+      </div>
+
+      <div class="lab-grid">
+        <div class="glass card tilt-card">
+          <label for="channel">Channel Context</label>
           <select id="channel">
-            <option value="whatsapp_call">WhatsApp / Phone Call Script</option>
+            <option value="whatsapp_call">WhatsApp / Phone Video Call</option>
             <option value="whatsapp">WhatsApp Message / Forward</option>
             <option value="sms">Bank / Utility SMS</option>
             <option value="upi_qr">UPI Payment Link / QR</option>
           </select>
 
-          <label for="scamInput">Paste Message, Call Script, URL, or upi:// Link</label>
+          <label for="scamInput">Message, Call Script, URL, or upi:// Intent</label>
           <textarea id="scamInput" rows="5"></textarea>
 
           <div class="chips" id="scenarioChips"></div>
-          <button class="btn-primary" id="scanBtn">Scan With Kavach3D AI</button>
+
+          <button class="btn-primary" id="scanBtn" style="width:100%;margin-top:16px;justify-content:center;">
+            Analyze With Kavach3D AI
+          </button>
+
+          <div id="triggersList" style="margin-top:14px;"></div>
         </div>
 
-        <div class="glass card stage-3d" id="stageCard">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="font-size:13px;letter-spacing:0.06em;color:var(--cyan);">3D HOLOGRAPHIC THREAT RADAR</strong>
-            <span style="font-size:11.5px;color:var(--muted);">Drag to rotate 3D shield</span>
-          </div>
-          <canvas id="shieldCanvas"></canvas>
-          <div class="stage-hud">
-            <span id="hudMode">ENGINE: LOCAL + URL/UPI</span>
-            <span id="hudState" style="font-weight:700;color:var(--emerald);">SHIELD STANDBY</span>
+        <!-- Live Smartphone Shield Preview -->
+        <div class="phone-frame tilt-card">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="wa-header">
+              <span id="phoneSender">Unknown Caller (+91 ••••)</span>
+              <span style="color:var(--cyan);font-size:11px;">KAVACH ACTIVE</span>
+            </div>
+
+            <div class="wa-bubble" id="phoneBubble">Select a scenario or paste a message to simulate real-time mobile protection.</div>
+
+            <div class="shield-overlay" id="shieldOverlay">
+              <div class="shield-top">
+                <div class="ring-wrap">
+                  <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="10"></circle>
+                    <circle id="riskArc" cx="50" cy="50" r="40" fill="none" stroke="#10b981" stroke-width="10"
+                      stroke-dasharray="251" stroke-dashoffset="251" stroke-linecap="round"
+                      style="transition:stroke-dashoffset 0.55s cubic-bezier(0.22,1,0.36,1), stroke 0.3s ease;"></circle>
+                  </svg>
+                  <span class="ring-num" id="riskScore">0</span>
+                </div>
+                <div>
+                  <div style="font-weight:800;font-size:14.5px;" id="verdictTitle">SHIELD READY</div>
+                  <div style="font-size:12px;color:#cbd5e1;margin-top:2px;" id="aiSummary">Awaiting inspection.</div>
+                </div>
+              </div>
+              <div style="font-size:12px;font-weight:600;color:#67e8f9;" id="actionText"></div>
+              <button class="btn-ghost" id="copyReportBtn" type="button" style="width:100%;justify-content:center;padding:8px 12px;font-size:12px;">
+                Copy 1930 Cybercrime Summary
+              </button>
+            </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="glass result-banner" id="resultCard" style="display:none;">
-        <div class="ring-wrap">
-          <svg viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="9"></circle>
-            <circle id="riskArc" cx="50" cy="50" r="42" fill="none" stroke="#10b981" stroke-width="9"
-              stroke-dasharray="264" stroke-dashoffset="264" stroke-linecap="round"
-              style="transition: stroke-dashoffset 0.6s cubic-bezier(0.22,1,0.36,1), stroke 0.3s ease;"></circle>
-          </svg>
-          <span class="ring-score" id="riskScore">0</span>
+    <!-- Bento Capabilities -->
+    <section id="architecture" class="reveal">
+      <div class="sec-head" style="margin-bottom:14px;">
+        <div>
+          <h2>Why Every Indian Household &amp; Fintech Needs This</h2>
+          <p>Designed around real social-engineering tactics across Indian metro and tier-2 cities.</p>
+        </div>
+      </div>
+      <div class="bento">
+        <div class="glass bento-item tilt-card">
+          <div class="bento-tag">01 • Voice &amp; Video Extortion</div>
+          <h3>Digital Arrest Shield</h3>
+          <p>Flags fake CBI, TRAI, NCB, customs parcel, and Skype/WhatsApp video-statement threats before panic sets in.</p>
+        </div>
+        <div class="glass bento-item tilt-card">
+          <div class="bento-tag">02 • Payment Safety</div>
+          <h3>UPI Collect &amp; QR Inspector</h3>
+          <p>Parses <code>upi://pay?pa=...&amp;am=...</code> payloads and exposes "enter UPI PIN to receive money" traps instantly.</p>
+        </div>
+        <div class="glass bento-item tilt-card">
+          <div class="bento-tag">03 • Lookalike Domains</div>
+          <h3>Indian Bank &amp; KYC Phishing</h3>
+          <p>Catches deceptive domains impersonating SBI, HDFC, ICICI, NPCI, UIDAI, or IRCTC on disposable TLDs and raw IPs.</p>
+        </div>
+        <div class="glass bento-item tilt-card">
+          <div class="bento-tag">04 • Hybrid AI Stack</div>
+          <h3>Offline First + Optional Gemini</h3>
+          <p>Runs deterministically at zero API cost out of the box, with seamless <code>GEMINI_API_KEY</code> upgrades via <code>.env</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Revenue & Profit Simulator -->
+    <section id="revenue" class="glass card reveal">
+      <div class="sec-head">
+        <div>
+          <h2>Commercial Revenue &amp; Profit Engine (₹ INR)</h2>
+          <p>Dual B2C Family Subscription + Kirana Soundbox/Merchant + Fintech Pre-Pay API economics.</p>
+        </div>
+      </div>
+
+      <div class="slider-grid" style="margin-top:16px;">
+        <div>
+          <label for="fSubs">Family Shield Users (₹99/mo): <strong id="fSubsVal">12,000</strong></label>
+          <input id="fSubs" type="range" min="1000" max="100000" step="1000" value="12000" />
         </div>
         <div>
-          <div style="font-size:18px;font-weight:800;" id="verdictTitle"></div>
-          <div style="margin-top:4px;font-size:13.5px;color:#cbd5e1;" id="aiSummary"></div>
-          <div style="margin-top:8px;font-size:13px;font-weight:600;color:var(--cyan);" id="actionText"></div>
+          <label for="mShops">Kirana / Merchant Shields (₹149/mo): <strong id="mShopsVal">2,500</strong></label>
+          <input id="mShops" type="range" min="200" max="25000" step="200" value="2500" />
+        </div>
+        <div>
+          <label for="apiCalls">Fintech API Checks / Mo (₹0.08/call): <strong id="apiCallsVal">2.5M</strong></label>
+          <input id="apiCalls" type="range" min="500000" max="20000000" step="500000" value="2500000" />
+        </div>
+        <div>
+          <label for="growthPct">Monthly Growth Rate: <strong id="growthPctVal">18%</strong></label>
+          <input id="growthPct" type="range" min="0" max="40" step="1" value="18" />
         </div>
       </div>
 
-      <div class="glass card" id="triggersCard" style="display:none;">
-        <h3 style="margin:0 0 6px;font-size:15px;">Detected Threat Vectors &amp; Protection Guidance</h3>
-        <div id="triggersList"></div>
+      <div class="kpi-grid" id="econKpis"></div>
+      <svg id="econSvg" viewBox="0 0 840 250"></svg>
+    </section>
+
+    <!-- Developer API Playground -->
+    <section id="api" class="glass card reveal">
+      <div class="sec-head" style="margin-bottom:14px;">
+        <div>
+          <h2>Developer REST API</h2>
+          <p>Drop-in pre-transaction and message moderation endpoint for Indian consumer apps.</p>
+        </div>
+      </div>
+      <div class="lab-grid">
+        <div>
+          <label style="margin-top:0;">Sample Request (POST /api/scan)</label>
+          <pre id="apiReqPre"></pre>
+        </div>
+        <div>
+          <label style="margin-top:0;">Live JSON Response</label>
+          <pre id="apiResPre"></pre>
+        </div>
       </div>
     </section>
 
-    <!-- View 2: INR Revenue & Profit Simulator -->
-    <section class="view-panel" id="view-revenue">
-      <div class="glass card">
-        <h3 style="margin:0 0 4px;">India B2C + Kirana Merchant + Fintech API Revenue Model</h3>
-        <p class="sub">Interactive SaaS &amp; transaction unit-economics engine in ₹ INR.</p>
-        <div class="slider-grid" style="margin-top:12px;">
-          <div>
-            <label for="fSubs">Family Shield Users (₹99/mo): <strong id="fSubsVal">12,000</strong></label>
-            <input id="fSubs" type="range" min="1000" max="100000" step="1000" value="12000" />
-          </div>
-          <div>
-            <label for="mShops">Kirana / Merchant Shields (₹149/mo): <strong id="mShopsVal">2,500</strong></label>
-            <input id="mShops" type="range" min="200" max="25000" step="200" value="2500" />
-          </div>
-          <div>
-            <label for="apiCalls">Fintech API Checks / Mo (₹0.08/call): <strong id="apiCallsVal">2.5M</strong></label>
-            <input id="apiCalls" type="range" min="500000" max="20000000" step="500000" value="2500000" />
-          </div>
-          <div>
-            <label for="growthPct">Monthly Growth Rate: <strong id="growthPctVal">18%</strong></label>
-            <input id="growthPct" type="range" min="0" max="40" step="1" value="18" />
-          </div>
-        </div>
-        <div class="kpi-row" id="econKpis" style="margin-top:16px;"></div>
-        <svg id="econSvg" viewBox="0 0 820 240"></svg>
-      </div>
-    </section>
+    <footer>
+      Built by <strong>Naitik Negi</strong> ·
+      <a href="https://github.com/Naitik77-ai/kavach3d-ai" target="_blank" rel="noopener">GitHub Source</a> ·
+      <a href="https://www.linkedin.com/in/naitik-negi-6958732b7" target="_blank" rel="noopener">LinkedIn</a>
+    </footer>
   </div>
 
   <script>
     const SVG_NS = 'http://www.w3.org/2000/svg';
-    let currentThreatColor = [16, 185, 129]; // emerald default
+    let threatColor = [16, 185, 129];
     let spinBoost = 1.0;
-    let spikeIntensity = 0.0;
+    let spikeAmp = 0.0;
+    let lastReport = null;
 
-    // 1. Background 3D Depth Particle Starfield
-    (function initBgParticles() {
+    // Client-side mirror so the full 3D app also works 100% live on static GitHub Pages
+    const LOCAL_SCENARIOS = {
+      digital_arrest: {
+        channel: 'whatsapp_call',
+        text: 'URGENT CBI & TRAI Notice: Your Aadhaar & FedEx parcel with illegal items was seized for money laundering. You are under Digital Arrest. Stay on Skype video statement, do not tell anyone, and transfer ₹45,000 verification deposit within 30 minutes.'
+      },
+      upi_collect: {
+        channel: 'whatsapp',
+        text: 'Congratulations! Your OLX furniture payment of ₹12,500 is ready. Accept this collect request or enter your UPI PIN to receive money now: upi://pay?pa=fastcash99@okicici&am=12500'
+      },
+      kyc_phish: {
+        channel: 'sms',
+        text: 'Dear Customer, your SBI KYC expired today and PAN card will be blocked tonight. Update PAN immediately at http://sbi-kyc-verify-now.xyz/login within 15 minutes.'
+      },
+      safe_alert: {
+        channel: 'sms',
+        text: 'Your A/c XX4821 is debited for INR 420.00 on 13-12-26 via UPI. If not done by you, visit https://onlinesbi.sbi or call official bank helpline.'
+      }
+    };
+
+    function localAnalyze(text, channel) {
+      const rules = [
+        ['digital_arrest_extortion', 46, 'Digital Arrest / Fake Police Impersonation',
+          /\b(digital\s*arrest|cbi|ncb|enforcement\s*directorate|trai\s*(?:disconnect|block)|fedex\s*parcel|customs\s*seized|money\s*laundering|skype\s*video\s*statement|stay\s*on\s*video)\b/i,
+          'Indian police, CBI, or TRAI NEVER conduct arrests or demand money over WhatsApp/Skype video calls. Hang up immediately.'],
+        ['upi_pin_or_collect_trap', 42, 'UPI PIN / Collect Request Trap',
+          /\b(enter\s*(?:your\s*)?upi\s*pin\s*(?:to\s*)?receive|accept\s*collect\s*request\s*to\s*get|scan\s*qr\s*to\s*receive|refund\s*upi\s*pin|cashback\s*pin)\b/i,
+          'You NEVER enter a UPI PIN or approve a Collect request to RECEIVE money. Entering your PIN always debits money.'],
+        ['kyc_or_utility_scare', 34, 'Fake KYC / Bank / Electricity Cutoff Scare',
+          /\b(kyc\s*(?:expired|pending|update)|pan\s*card\s*blocked|electricity\s*(?:will\s*be\s*)?disconnected|power\s*cut\s*tonight|account\s*frozen|update\s*pan\s*immediately)\b/i,
+          'Verify directly inside your official bank or utility app—never tap SMS links threatening tonight cutoff.'],
+        ['task_or_investment_scam', 36, 'Fake Part-Time Task / Guaranteed Return Scam',
+          /\b(like\s*youtube\s*videos?\s*earn|work\s*from\s*home\s*₹?\d{3,5}\s*daily|telegram\s*task|prepaid\s*task|guaranteed\s*profit|double\s*your\s*money|apk\s*install)\b/i,
+          'Legitimate jobs never ask for prepaid Telegram deposits or unknown .apk installations.'],
+        ['secrecy_and_urgency', 24, 'Artificial Urgency & Secrecy Pressure',
+          /\b(within\s*(?:15|30|2)\s*(?:min|minutes|hours)|do\s*not\s*tell\s*anyone|don'?t\s*inform\s*family|urgent\s*action\s*required|last\s*warning|legal\s*action\s*in)\b/i,
+          'Scammers force panic and isolation so you cannot verify with family or your bank.'],
+        ['apk_or_remote_access', 38, 'Screen-Share / APK Malware Risk',
+          /\b(anydesk|teamviewer|quicksupport|rustdesk|\.apk\b|download\s*support\s*app)\b/i,
+          'Never install AnyDesk, QuickSupport, or .apk files sent by strangers—they capture banking OTPs.']
+      ];
+      const triggers = [];
+      let score = 0;
+      for (const [code, pts, label, rx, advice] of rules) {
+        if (rx.test(text)) {
+          score += pts;
+          triggers.push({ code, label, risk_points: pts, advice });
+        }
+      }
+      const upiMatches = text.match(/upi:\/\/pay\?[^\s]+/gi) || [];
+      for (const u of upiMatches) {
+        const am = (u.match(/[?&]am=([^&]+)/i) || [])[1] || 'open';
+        const pa = (u.match(/[?&]pa=([^&]+)/i) || [])[1] || 'unknown';
+        const pts = am !== 'open' ? 28 : 16;
+        score += pts;
+        triggers.push({
+          code: 'upi_intent',
+          label: `Link/UPI Check: ${u.slice(0, 72)}`,
+          risk_points: pts,
+          advice: `Embedded UPI payment request to '${pa}' (amount: ₹${am}). Only approve if you are paying.`
+        });
+      }
+      const urlMatches = text.match(/https?:\/\/[^\s<>'"]+/gi) || [];
+      const trusted = ['onlinesbi.sbi', 'sbi.co.in', 'hdfcbank.com', 'icicibank.com', 'axisbank.com', 'npci.org.in', 'cybercrime.gov.in'];
+      const badTlds = ['.xyz', '.top', '.tk', '.ml', '.ga', '.cf', '.click', '.buzz', '.icu', '.vip'];
+      const brands = ['sbi', 'hdfc', 'icici', 'axis', 'paytm', 'phonepe', 'gpay', 'npci', 'uidai', 'epfo', 'irctc'];
+      for (const rawUrl of urlMatches) {
+        try {
+          const host = new URL(rawUrl.replace(/[.,);]+$/, '')).hostname.toLowerCase();
+          if (trusted.some((t) => host === t || host.endsWith('.' + t))) continue;
+          let pts = 0;
+          const why = [];
+          if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) { pts += 35; why.push('raw IP host'); }
+          if (badTlds.some((t) => host.endsWith(t))) { pts += 28; why.push('high-risk TLD'); }
+          if (brands.some((b) => host.includes(b))) { pts += 34; why.push('impersonates trusted Indian bank/gov brand'); }
+          if (['bit.ly', 'tinyurl.com', 't.co', 'cutt.ly'].includes(host)) { pts += 18; why.push('shortened URL'); }
+          if (pts > 0) {
+            score += pts;
+            triggers.push({ code: 'suspicious_url', label: `Link/UPI Check: ${rawUrl.slice(0, 72)}`, risk_points: pts, advice: why.join('; ') });
+          }
+        } catch {}
+      }
+      score = Math.max(0, Math.min(100, score));
+      const verdict = score >= 60 ? 'CRITICAL_SCAM' : score >= 28 ? 'SUSPICIOUS_CAUTION' : 'LOW_RISK_SAFE';
+      const recommended_action = score >= 60
+        ? 'BLOCK & REPORT: Do not pay, share OTP, or stay on call. Dial 1930 or report at cybercrime.gov.in.'
+        : score >= 28
+          ? 'PAUSE & VERIFY: Confirm inside your official bank/provider app before clicking or paying.'
+          : 'No major scam patterns detected—still never share OTPs or UPI PINs.';
+      const ai_summary = triggers.length
+        ? `Detected ${triggers.length} fraud signal(s) on ${channel}: ${triggers[0].advice}`
+        : `Analyzed ${channel} input across 6 Indian fraud classes and URL/UPI rules with 0 threat matches.`;
+      return { channel, mode: 'browser-edge', risk_score: score, verdict, recommended_action, ai_summary, triggers };
+    }
+
+    function localEconomics(fSubs, mShops, apiCalls, growthPct) {
+      const fRev = fSubs * 99, mRev = mShops * 149, bRev = apiCalls * 0.08;
+      const gross = fRev + mRev + bRev;
+      const ops = fSubs * 6 + mShops * 14 + apiCalls * 0.012;
+      const fixed = 180000;
+      const profit = gross - (fixed + ops);
+      const projections = [];
+      let curR = gross, curV = ops;
+      const g = 1 + growthPct / 100;
+      for (let i = 1; i <= 6; i++) {
+        projections.push({ month: `M${i}`, mrr_inr: Math.round(curR), net_profit_inr: Math.round(curR - (fixed + curV)) });
+        curR *= g;
+        curV *= (1 + (growthPct * 0.65) / 100);
+      }
+      return {
+        monthly_revenue_inr: Math.round(gross),
+        monthly_net_profit_inr: Math.round(profit),
+        annualized_arr_inr: Math.round(gross * 12),
+        net_margin_pct: gross > 0 ? Number(((profit / gross) * 100).toFixed(1)) : 0,
+        six_month_projection: projections
+      };
+    }
+
+    // 3D Starfield Background
+    (function initBg3D() {
       const canvas = document.getElementById('bg3d');
       const ctx = canvas.getContext('2d');
       let w = 0, h = 0;
-      const pts = Array.from({ length: 85 }, () => ({
-        x: (Math.random() - 0.5) * 1600,
+      const pts = Array.from({ length: 95 }, () => ({
+        x: (Math.random() - 0.5) * 1700,
         y: (Math.random() - 0.5) * 1000,
-        z: Math.random() * 900 + 100
+        z: Math.random() * 900 + 80
       }));
-      function resize() {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-      }
+      function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
       window.addEventListener('resize', resize);
       resize();
-
-      function loop() {
-        ctx.fillStyle = 'rgba(4, 7, 17, 0.38)';
+      function frame() {
+        ctx.fillStyle = 'rgba(3, 6, 15, 0.36)';
         ctx.fillRect(0, 0, w, h);
-        const [r, g, b] = currentThreatColor;
+        const [r, g, b] = threatColor;
         for (const p of pts) {
-          p.z -= 2.4 * spinBoost;
-          if (p.z <= 20) {
-            p.z = 950;
-            p.x = (Math.random() - 0.5) * 1600;
-            p.y = (Math.random() - 0.5) * 1000;
+          p.z -= 2.2 * spinBoost;
+          if (p.z <= 25) {
+            p.z = 950; p.x = (Math.random() - 0.5) * 1700; p.y = (Math.random() - 0.5) * 1000;
           }
           const k = 320 / p.z;
           const sx = w * 0.5 + p.x * k;
           const sy = h * 0.5 + p.y * k;
-          const rad = Math.max(0.7, (1 - p.z / 950) * 2.6);
-          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(1 - p.z / 950) * 0.65})`;
+          const rad = Math.max(0.7, (1 - p.z / 950) * 2.5);
+          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(1 - p.z / 950) * 0.6})`;
           ctx.beginPath();
           ctx.arc(sx, sy, rad, 0, Math.PI * 2);
           ctx.fill();
         }
-        requestAnimationFrame(loop);
+        requestAnimationFrame(frame);
       }
-      loop();
+      frame();
     })();
 
-    // 2. Interactive 3D Geodesic Shield Sphere & Gyroscope Rings
-    (function init3DShield() {
+    // Interactive 3D Geodesic Shield + Orbiting Satellites
+    (function initShield3D() {
       const canvas = document.getElementById('shieldCanvas');
       const ctx = canvas.getContext('2d');
-      let rotY = 0.4, rotX = 0.28;
-      let dragging = false, lastX = 0, lastY = 0;
-
-      canvas.addEventListener('mousedown', (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
-      window.addEventListener('mouseup', () => { dragging = false; });
+      let rotY = 0.5, rotX = 0.3, drag = false, lx = 0, ly = 0;
+      canvas.addEventListener('mousedown', (e) => { drag = true; lx = e.clientX; ly = e.clientY; });
+      window.addEventListener('mouseup', () => { drag = false; });
       window.addEventListener('mousemove', (e) => {
-        if (!dragging) return;
-        rotY += (e.clientX - lastX) * 0.008;
-        rotX += (e.clientY - lastY) * 0.008;
-        lastX = e.clientX;
-        lastY = e.clientY;
+        if (!drag) return;
+        rotY += (e.clientX - lx) * 0.008;
+        rotX += (e.clientY - ly) * 0.008;
+        lx = e.clientX; ly = e.clientY;
       });
 
-      const latSteps = 10, lonSteps = 16;
-      const vertices = [];
-      const edges = [];
-      for (let i = 0; i <= latSteps; i++) {
-        const theta = (i / latSteps) * Math.PI;
-        for (let j = 0; j < lonSteps; j++) {
-          const phi = (j / lonSteps) * Math.PI * 2;
-          vertices.push([
-            Math.sin(theta) * Math.cos(phi),
-            Math.cos(theta),
-            Math.sin(theta) * Math.sin(phi),
-            (i * 17 + j * 31) % 10
-          ]);
-          const idx = i * lonSteps + j;
-          const nextLon = i * lonSteps + ((j + 1) % lonSteps);
-          edges.push([idx, nextLon]);
-          if (i < latSteps) edges.push([idx, (i + 1) * lonSteps + j]);
+      const lat = 11, lon = 18, verts = [], edges = [];
+      for (let i = 0; i <= lat; i++) {
+        const th = (i / lat) * Math.PI;
+        for (let j = 0; j < lon; j++) {
+          const ph = (j / lon) * Math.PI * 2;
+          verts.push([Math.sin(th) * Math.cos(ph), Math.cos(th), Math.sin(th) * Math.sin(ph), (i * 13 + j * 29) % 12]);
+          const idx = i * lon + j;
+          edges.push([idx, i * lon + ((j + 1) % lon)]);
+          if (i < lat) edges.push([idx, (i + 1) * lon + j]);
         }
       }
-
-      function project(x, y, z, rx, ry, w, h, radius) {
-        // Rotate Y then X
+      const proj = (x, y, z, rx, ry, w, h, rad) => {
         const cx = x * Math.cos(ry) - z * Math.sin(ry);
         const cz1 = x * Math.sin(ry) + z * Math.cos(ry);
         const cy = y * Math.cos(rx) - cz1 * Math.sin(rx);
         const cz = y * Math.sin(rx) + cz1 * Math.cos(rx);
-        const fov = 3.2;
-        const scale = fov / (fov + cz);
-        return {
-          sx: w * 0.5 + cx * radius * scale,
-          sy: h * 0.5 + cy * radius * scale,
-          z: cz,
-          scale
-        };
-      }
+        const sc = 3.2 / (3.2 + cz);
+        return { sx: w * 0.5 + cx * rad * sc, sy: h * 0.5 + cy * rad * sc, z: cz };
+      };
 
       function render(now) {
         const rect = canvas.getBoundingClientRect();
-        const w = Math.max(240, Math.round(rect.width));
-        const h = Math.max(180, Math.round(rect.height));
-        if (canvas.width !== w || canvas.height !== h) {
-          canvas.width = w;
-          canvas.height = h;
-        }
+        const w = Math.max(240, Math.round(rect.width)), h = Math.max(220, Math.round(rect.height));
+        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
         ctx.clearRect(0, 0, w, h);
 
-        if (!dragging) {
+        if (!drag) {
           rotY += 0.007 * spinBoost;
-          rotX = 0.28 + Math.sin(now * 0.001) * 0.12;
+          rotX = 0.28 + Math.sin(now * 0.001) * 0.14;
         }
+        const rad = Math.min(w, h) * 0.35;
+        const [r, g, b] = threatColor;
 
-        const radius = Math.min(w, h) * 0.34;
-        const [r, g, b] = currentThreatColor;
-
-        // Soft volumetric core glow
-        const grad = ctx.createRadialGradient(w * 0.5, h * 0.5, 4, w * 0.5, h * 0.5, radius * 1.45);
-        grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.24)`);
-        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = grad;
+        const glow = ctx.createRadialGradient(w * 0.5, h * 0.5, 6, w * 0.5, h * 0.5, rad * 1.55);
+        glow.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.28)`);
+        glow.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = glow;
         ctx.fillRect(0, 0, w, h);
 
-        const proj = vertices.map(([vx, vy, vz, seed]) => {
-          const pulse = 1 + spikeIntensity * 0.14 * Math.sin(now * 0.012 + seed);
-          return project(vx * pulse, vy * pulse, vz * pulse, rotX, rotY, w, h, radius);
+        const pVerts = verts.map(([x, y, z, seed]) => {
+          const pulse = 1 + spikeAmp * 0.14 * Math.sin(now * 0.012 + seed);
+          return proj(x * pulse, y * pulse, z * pulse, rotX, rotY, w, h, rad);
         });
 
         ctx.lineWidth = 1;
         for (const [a, bIdx] of edges) {
-          const pa = proj[a], pb = proj[bIdx];
-          const avgZ = (pa.z + pb.z) * 0.5;
-          const alpha = Math.max(0.08, Math.min(0.75, 0.42 - avgZ * 0.32));
+          const pa = pVerts[a], pb = pVerts[bIdx];
+          const alpha = Math.max(0.08, Math.min(0.8, 0.44 - ((pa.z + pb.z) * 0.5) * 0.32));
           ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(2)})`;
-          ctx.beginPath();
-          ctx.moveTo(pa.sx, pa.sy);
-          ctx.lineTo(pb.sx, pb.sy);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(pa.sx, pa.sy); ctx.lineTo(pb.sx, pb.sy); ctx.stroke();
         }
 
-        // Two tilted 3D orbital gyroscope rings
-        for (let ringIdx = 0; ringIdx < 2; ringIdx++) {
-          const tilt = ringIdx === 0 ? 0.55 : -0.65;
-          const spin = now * 0.0014 * (ringIdx === 0 ? 1 : -1.3) * spinBoost;
-          ctx.strokeStyle = `rgba(34, 211, 238, ${ringIdx === 0 ? 0.55 : 0.35})`;
+        // Gyroscope Orbit Rings + Threat Satellite Dots
+        for (let k = 0; k < 2; k++) {
+          const tilt = k === 0 ? 0.58 : -0.66;
+          const spin = now * 0.0014 * (k === 0 ? 1 : -1.35) * spinBoost;
+          ctx.strokeStyle = `rgba(34, 211, 238, ${k === 0 ? 0.62 : 0.38})`;
           ctx.lineWidth = 1.6;
           ctx.beginPath();
-          const segs = 48;
-          for (let s = 0; s <= segs; s++) {
-            const ang = (s / segs) * Math.PI * 2;
-            const rx3 = Math.cos(ang) * 1.28;
-            const ry3 = Math.sin(ang) * 1.28 * Math.sin(tilt);
-            const rz3 = Math.sin(ang) * 1.28 * Math.cos(tilt);
-            const p = project(rx3, ry3, rz3, rotX * 0.6, rotY + spin, w, h, radius);
-            if (s === 0) ctx.moveTo(p.sx, p.sy);
-            else ctx.lineTo(p.sx, p.sy);
+          for (let s = 0; s <= 52; s++) {
+            const ang = (s / 52) * Math.PI * 2;
+            const p = proj(Math.cos(ang) * 1.32, Math.sin(ang) * 1.32 * Math.sin(tilt), Math.sin(ang) * 1.32 * Math.cos(tilt), rotX * 0.6, rotY + spin, w, h, rad);
+            if (s === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
           }
           ctx.stroke();
+          const sat = proj(Math.cos(spin * 2) * 1.32, Math.sin(spin * 2) * 1.32 * Math.sin(tilt), Math.sin(spin * 2) * 1.32 * Math.cos(tilt), rotX * 0.6, rotY + spin, w, h, rad);
+          ctx.fillStyle = '#f8fafc';
+          ctx.beginPath(); ctx.arc(sat.sx, sat.sy, 4, 0, Math.PI * 2); ctx.fill();
         }
-
         requestAnimationFrame(render);
       }
       requestAnimationFrame(render);
     })();
 
-    // Navigation Tabs
-    document.querySelectorAll('.pill-tab').forEach((btn) => {
-      btn.onclick = () => {
-        document.querySelectorAll('.pill-tab').forEach((b) => b.classList.remove('active'));
-        document.querySelectorAll('.view-panel').forEach((v) => v.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(`view-${btn.dataset.view}`).classList.add('active');
-      };
+    // Subtle 3D Mouse Tilt on Cards
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(1000px) rotateX(${(-y * 3.2).toFixed(2)}deg) rotateY(${(x * 3.2).toFixed(2)}deg)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
     });
 
-    let scenarios = {};
-    async function loadScenarios() {
-      const r = await fetch('/api/scenarios');
-      scenarios = (await r.json()).scenarios || {};
+    // Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Scenarios & Threat Lab
+    let activeKey = 'digital_arrest';
+    async function initLab() {
+      let scenarios = LOCAL_SCENARIOS;
+      try {
+        const r = await fetch('/api/scenarios');
+        if (r.ok) scenarios = (await r.json()).scenarios || LOCAL_SCENARIOS;
+      } catch {}
+
       const labels = {
         digital_arrest: 'Digital Arrest Call',
         upi_collect: 'Fake UPI Collect',
         kyc_phish: 'SBI KYC Phishing',
         safe_alert: 'Safe Bank Alert'
       };
-      const chips = document.getElementById('scenarioChips');
+      const wrap = document.getElementById('scenarioChips');
       Object.entries(scenarios).forEach(([key, val]) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'chip';
-        b.textContent = labels[key] || key;
-        b.onclick = () => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip' + (key === activeKey ? ' active' : '');
+        btn.textContent = labels[key] || key;
+        btn.onclick = () => {
+          activeKey = key;
+          wrap.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
+          btn.classList.add('active');
           document.getElementById('channel').value = val.channel;
           document.getElementById('scamInput').value = val.text;
-          scanMessage();
+          runScan();
         };
-        chips.appendChild(b);
+        wrap.appendChild(btn);
       });
-      if (scenarios.digital_arrest) {
-        document.getElementById('channel').value = scenarios.digital_arrest.channel;
-        document.getElementById('scamInput').value = scenarios.digital_arrest.text;
-        scanMessage();
-      }
+      document.getElementById('channel').value = scenarios[activeKey].channel;
+      document.getElementById('scamInput').value = scenarios[activeKey].text;
+      runScan();
     }
 
-    async function scanMessage() {
+    async function runScan() {
       const text = document.getElementById('scamInput').value.trim();
       const channel = document.getElementById('channel').value;
       if (!text) return;
-      const r = await fetch('/api/scan', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text, channel })
-      });
-      const d = await r.json();
-      if (!r.ok) return;
 
-      document.getElementById('resultCard').style.display = 'grid';
-      document.getElementById('triggersCard').style.display = 'block';
+      document.getElementById('phoneBubble').textContent = text;
+      const senders = {
+        whatsapp_call: 'Unknown Video Caller (+91 98••••21)',
+        whatsapp: 'WhatsApp Forward · Unverified',
+        sms: 'AX-ALERTS · SMS',
+        upi_qr: 'UPI Collect Request'
+      };
+      document.getElementById('phoneSender').textContent = senders[channel] || 'Incoming Message';
+
+      const reqObj = { text, channel };
+      document.getElementById('apiReqPre').textContent = JSON.stringify(reqObj, null, 2);
+
+      let d;
+      try {
+        const r = await fetch('/api/scan', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(reqObj)
+        });
+        if (!r.ok) throw new Error('fallback');
+        d = await r.json();
+      } catch {
+        d = localAnalyze(text, channel);
+      }
+
+      lastReport = d;
+      document.getElementById('apiResPre').textContent = JSON.stringify(d, null, 2);
       document.getElementById('riskScore').textContent = String(d.risk_score);
       document.getElementById('verdictTitle').textContent = d.verdict.replace(/_/g, ' ');
       document.getElementById('aiSummary').textContent = d.ai_summary;
       document.getElementById('actionText').textContent = d.recommended_action;
-      document.getElementById('hudMode').textContent = `MODE: ${d.mode.toUpperCase()}`;
+      document.getElementById('hudEngine').textContent = `MODE: ${d.mode.toUpperCase()}`;
 
       const arc = document.getElementById('riskArc');
-      const offset = 264 - (264 * d.risk_score) / 100;
-      arc.style.strokeDashoffset = String(offset);
+      arc.style.strokeDashoffset = String(251 - (251 * d.risk_score) / 100);
 
-      const orb = document.getElementById('orbDot');
-      const hudState = document.getElementById('hudState');
+      const overlay = document.getElementById('shieldOverlay');
+      const hudThreat = document.getElementById('hudThreat');
+      const navOrb = document.getElementById('navOrb');
+      const aurora = document.getElementById('auroraGlow');
+
       if (d.risk_score >= 60) {
-        currentThreatColor = [244, 63, 94];
-        spinBoost = 2.4;
-        spikeIntensity = 1.0;
+        threatColor = [244, 63, 94];
+        spinBoost = 2.4; spikeAmp = 1.0;
         arc.style.stroke = '#f43f5e';
-        orb.style.background = '#f43f5e';
-        orb.style.boxShadow = '0 0 18px #f43f5e';
-        hudState.textContent = 'CRITICAL THREAT LOCKED';
-        hudState.style.color = '#f43f5e';
+        overlay.style.borderColor = '#f43f5e';
+        hudThreat.textContent = 'CRITICAL THREAT LOCKED'; hudThreat.style.color = '#f43f5e';
+        navOrb.style.background = '#f43f5e'; navOrb.style.boxShadow = '0 0 14px #f43f5e';
+        aurora.style.background = 'radial-gradient(ellipse at center, rgba(244,63,94,0.16), rgba(59,130,246,0.05) 45%, transparent 72%)';
       } else if (d.risk_score >= 28) {
-        currentThreatColor = [245, 158, 11];
-        spinBoost = 1.6;
-        spikeIntensity = 0.45;
+        threatColor = [245, 158, 11];
+        spinBoost = 1.6; spikeAmp = 0.45;
         arc.style.stroke = '#f59e0b';
-        orb.style.background = '#f59e0b';
-        orb.style.boxShadow = '0 0 18px #f59e0b';
-        hudState.textContent = 'CAUTION ADVISED';
-        hudState.style.color = '#f59e0b';
+        overlay.style.borderColor = '#f59e0b';
+        hudThreat.textContent = 'CAUTION ADVISED'; hudThreat.style.color = '#f59e0b';
+        navOrb.style.background = '#f59e0b'; navOrb.style.boxShadow = '0 0 14px #f59e0b';
+        aurora.style.background = 'radial-gradient(ellipse at center, rgba(245,158,11,0.16), rgba(59,130,246,0.05) 45%, transparent 72%)';
       } else {
-        currentThreatColor = [16, 185, 129];
-        spinBoost = 1.0;
-        spikeIntensity = 0.0;
+        threatColor = [16, 185, 129];
+        spinBoost = 1.0; spikeAmp = 0.0;
         arc.style.stroke = '#10b981';
-        orb.style.background = '#10b981';
-        orb.style.boxShadow = '0 0 18px #10b981';
-        hudState.textContent = 'SHIELD CLEAR';
-        hudState.style.color = '#10b981';
+        overlay.style.borderColor = '#10b981';
+        hudThreat.textContent = 'SHIELD CLEAR'; hudThreat.style.color = '#10b981';
+        navOrb.style.background = '#10b981'; navOrb.style.boxShadow = '0 0 14px #10b981';
+        aurora.style.background = 'radial-gradient(ellipse at center, rgba(34,211,238,0.14), rgba(16,185,129,0.06) 45%, transparent 72%)';
       }
 
       const list = document.getElementById('triggersList');
       list.replaceChildren();
       if (!d.triggers.length) {
-        const ok = document.createElement('p');
-        ok.style.color = '#34d399';
-        ok.textContent = '✓ No scam patterns, phishing lookalikes, or suspicious UPI intents detected.';
+        const ok = document.createElement('div');
+        ok.className = 'trigger-card';
+        ok.style.borderLeftColor = '#10b981';
+        ok.textContent = '✓ Verified clean across all 6 Indian scam rules and URL/UPI link heuristics.';
         list.appendChild(ok);
       } else {
         for (const t of d.triggers) {
           const item = document.createElement('div');
-          item.className = 'trigger-item';
-          const head = document.createElement('strong');
-          head.textContent = `${t.label} (+${t.risk_points} risk)`;
-          const adv = document.createElement('div');
-          adv.style.cssText = 'font-size:13px;color:#cbd5e1;margin-top:4px;';
-          adv.textContent = t.advice;
-          item.appendChild(head);
-          item.appendChild(adv);
+          item.className = 'trigger-card';
+          const h = document.createElement('strong');
+          h.textContent = `${t.label} (+${t.risk_points} risk)`;
+          const a = document.createElement('div');
+          a.style.cssText = 'color:#cbd5e1;margin-top:3px;font-size:12.5px;';
+          a.textContent = t.advice;
+          item.appendChild(h); item.appendChild(a);
           list.appendChild(item);
         }
       }
     }
 
-    async function updateEconomics() {
+    document.getElementById('copyReportBtn').onclick = async () => {
+      if (!lastReport) return;
+      const txt = `Kavach3D Report (${lastReport.verdict}, Score ${lastReport.risk_score}/100)\nChannel: ${lastReport.channel}\nSummary: ${lastReport.ai_summary}\nMessage: ${document.getElementById('scamInput').value}`;
+      try {
+        await navigator.clipboard.writeText(txt);
+        document.getElementById('copyReportBtn').textContent = '✓ Copied for 1930 / cybercrime.gov.in';
+        setTimeout(() => { document.getElementById('copyReportBtn').textContent = 'Copy 1930 Cybercrime Summary'; }, 2000);
+      } catch {}
+    };
+
+    async function updateEcon() {
       const fSubs = Number(document.getElementById('fSubs').value);
       const mShops = Number(document.getElementById('mShops').value);
       const apiCalls = Number(document.getElementById('apiCalls').value);
@@ -587,71 +984,70 @@
       document.getElementById('apiCallsVal').textContent = `${(apiCalls / 1000000).toFixed(1)}M`;
       document.getElementById('growthPctVal').textContent = `${growthPct}%`;
 
-      const r = await fetch('/api/economics', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          family_subscribers: fSubs,
-          merchant_shops: mShops,
-          b2b_api_calls_month: apiCalls,
-          monthly_growth_pct: growthPct
-        })
-      });
-      const d = await r.json();
+      let d;
+      try {
+        const r = await fetch('/api/economics', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ family_subscribers: fSubs, merchant_shops: mShops, b2b_api_calls_month: apiCalls, monthly_growth_pct: growthPct })
+        });
+        if (!r.ok) throw new Error('fallback');
+        d = await r.json();
+      } catch {
+        d = localEconomics(fSubs, mShops, apiCalls, growthPct);
+      }
+
       const fmt = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
       const kpis = document.getElementById('econKpis');
       kpis.replaceChildren();
       [
-        ['Monthly Revenue', fmt(d.monthly_revenue_inr), '#22d3ee'],
+        ['Monthly Revenue (MRR)', fmt(d.monthly_revenue_inr), '#22d3ee'],
         ['Monthly Net Profit', fmt(d.monthly_net_profit_inr), d.monthly_net_profit_inr >= 0 ? '#10b981' : '#f43f5e'],
-        ['Annualized ARR', fmt(d.annualized_arr_inr), '#38bdf8'],
-        ['Net Margin', `${d.net_margin_pct}%`, '#e2e8f0']
+        ['Annual Run Rate (ARR)', fmt(d.annualized_arr_inr), '#38bdf8'],
+        ['Net Profit Margin', `${d.net_margin_pct}%`, '#f8fafc']
       ].forEach(([lbl, val, col]) => {
         const box = document.createElement('div');
-        box.className = 'kpi-box';
-        const l = document.createElement('div');
-        l.className = 'kpi-lbl'; l.textContent = lbl;
-        const v = document.createElement('div');
-        v.className = 'kpi-num'; v.style.color = col; v.textContent = val;
+        box.className = 'kpi';
+        const l = document.createElement('div'); l.className = 'kpi-lbl'; l.textContent = lbl;
+        const v = document.createElement('div'); v.className = 'kpi-val'; v.style.color = col; v.textContent = val;
         box.appendChild(l); box.appendChild(v);
         kpis.appendChild(box);
       });
 
       const svg = document.getElementById('econSvg');
       svg.replaceChildren();
-      const maxVal = Math.max(1, ...d.six_month_projection.map((m) => m.mrr_inr));
+      const maxV = Math.max(1, ...d.six_month_projection.map((m) => m.mrr_inr));
       d.six_month_projection.forEach((m, idx) => {
-        const bx = 56 + idx * 126;
-        const rH = Math.max(6, (m.mrr_inr / maxVal) * 165);
-        const pH = Math.max(6, (Math.max(0, m.net_profit_inr) / maxVal) * 165);
+        const bx = 64 + idx * 128;
+        const rH = Math.max(8, (m.mrr_inr / maxV) * 165);
+        const pH = Math.max(8, (Math.max(0, m.net_profit_inr) / maxV) * 165);
 
         const rb = document.createElementNS(SVG_NS, 'rect');
-        rb.setAttribute('x', String(bx)); rb.setAttribute('y', String(195 - rH));
+        rb.setAttribute('x', String(bx)); rb.setAttribute('y', String(200 - rH));
         rb.setAttribute('width', '36'); rb.setAttribute('height', String(rH));
-        rb.setAttribute('rx', '5'); rb.setAttribute('fill', '#22d3ee');
+        rb.setAttribute('rx', '6'); rb.setAttribute('fill', '#22d3ee');
         svg.appendChild(rb);
 
         const pb = document.createElementNS(SVG_NS, 'rect');
-        pb.setAttribute('x', String(bx + 42)); pb.setAttribute('y', String(195 - pH));
+        pb.setAttribute('x', String(bx + 42)); pb.setAttribute('y', String(200 - pH));
         pb.setAttribute('width', '36'); pb.setAttribute('height', String(pH));
-        pb.setAttribute('rx', '5'); pb.setAttribute('fill', m.net_profit_inr >= 0 ? '#10b981' : '#f43f5e');
+        pb.setAttribute('rx', '6'); pb.setAttribute('fill', m.net_profit_inr >= 0 ? '#10b981' : '#f43f5e');
         svg.appendChild(pb);
 
         const lbl = document.createElementNS(SVG_NS, 'text');
-        lbl.setAttribute('x', String(bx + 39)); lbl.setAttribute('y', '220');
+        lbl.setAttribute('x', String(bx + 39)); lbl.setAttribute('y', '224');
         lbl.setAttribute('text-anchor', 'middle'); lbl.setAttribute('fill', '#94a3b8');
         lbl.setAttribute('font-size', '12');
-        lbl.textContent = m.month;
+        lbl.textContent = `${m.month} (${fmt(m.net_profit_inr)})`;
         svg.appendChild(lbl);
       });
     }
 
-    document.getElementById('scanBtn').onclick = scanMessage;
+    document.getElementById('scanBtn').onclick = runScan;
     ['fSubs', 'mShops', 'apiCalls', 'growthPct'].forEach((id) => {
-      document.getElementById(id).oninput = updateEconomics;
+      document.getElementById(id).oninput = updateEcon;
     });
-    loadScenarios();
-    updateEconomics();
+    initLab();
+    updateEcon();
   </script>
 </body>
 </html>

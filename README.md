@@ -1,11 +1,13 @@
 # Kavach3D AI
 
+[![Live 3D Website](https://img.shields.io/badge/Live%203D%20Demo-Open%20Website-22d3ee?style=for-the-badge)](https://naitik77-ai.github.io/kavach3d-ai/)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logoColor=white)
 ![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-10b981)
 ![3D Interactive UI](https://img.shields.io/badge/UI-60fps%203D%20Canvas-22d3ee)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 
-> **Real-Time Indian Digital Arrest, Fake UPI, KYC Phishing & Voice-Scam Defense Studio with an Interactive 3D Threat Radar & INR Revenue Engine.**
+> **Live 3D Demo:** **https://naitik77-ai.github.io/kavach3d-ai/**  
+> Real-Time Indian Digital Arrest, Fake UPI, KYC Phishing & Voice-Scam Defense Studio with an Interactive 3D Threat Radar & INR Revenue Engine.
 
 ![Kavach3D AI Preview](docs/preview.svg)
 
