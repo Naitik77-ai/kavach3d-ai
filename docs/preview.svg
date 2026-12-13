@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" role="img" aria-label="Kavach3D AI Holographic Threat Shield UI">
+  <defs>
+    <radialGradient id="k3d" cx="72%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#0b1222" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#040711"/>
+    </radialGradient>
+  </defs>
+  <rect width="920" height="440" rx="16" fill="url(#k3d)"/>
+  <rect x="20" y="18" width="880" height="54" rx="12" fill="#0b1222" stroke="#1e293b"/>
+  <circle cx="44" cy="45" r="7" fill="#f43f5e"/>
+  <text x="64" y="50" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#f8fafc">Kavach3D AI</text>
+  <text x="184" y="49" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#94a3b8">Indian Digital Arrest, Fake UPI &amp; Phishing Defense Studio</text>
+  <rect x="752" y="30" width="130" height="28" rx="14" fill="#06b6d4"/>
+  <text x="817" y="48" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#04101d">60fps 3D Engine</text>
+
+  <!-- Left Scanner Panel -->
+  <rect x="20" y="88" width="468" height="334" rx="14" fill="#0b1222" stroke="#1e293b"/>
+  <text x="40" y="116" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#22d3ee">LIVE FRAUD &amp; UPI INSPECTOR</text>
+  <rect x="40" y="130" width="428" height="82" rx="10" fill="#040711" stroke="#334155"/>
+  <text x="54" y="152" font-family="Consolas, monospace" font-size="11.5" fill="#e2e8f0">"URGENT CBI &amp; TRAI Notice: Parcel seized for money</text>
+  <text x="54" y="170" font-family="Consolas, monospace" font-size="11.5" fill="#e2e8f0">laundering. You are under Digital Arrest. Stay on Skype</text>
+  <text x="54" y="188" font-family="Consolas, monospace" font-size="11.5" fill="#fda4af">and transfer ₹45,000 deposit within 30 minutes..."</text>
+
+  <rect x="40" y="228" width="428" height="88" rx="10" fill="#230b14" stroke="#f43f5e"/>
+  <circle cx="88" cy="272" r="28" fill="none" stroke="#f43f5e" stroke-width="6"/>
+  <text x="88" y="279" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#ffffff">92</text>
+  <text x="132" y="256" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800" fill="#fda4af">CRITICAL SCAM DETECTED</text>
+  <text x="132" y="277" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#e2e8f0">• Digital Arrest / CBI Impersonation (+46)</text>
+  <text x="132" y="296" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#e2e8f0">• Artificial Urgency &amp; Secrecy Pressure (+24)</text>
+
+  <rect x="40" y="330" width="428" height="74" rx="10" fill="#071815" stroke="#10b981"/>
+  <text x="56" y="353" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#34d399">IMMEDIATE PROTECTION ACTION</text>
+  <text x="56" y="373" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#ecfdf5">Hang up immediately. Police never arrest on video calls.</text>
+  <text x="56" y="391" font-family="Consolas, monospace" font-size="11.5" fill="#22d3ee">Helpline: 1930  •  cybercrime.gov.in</text>
+
+  <!-- Right 3D Threat Globe Mockup -->
+  <rect x="504" y="88" width="396" height="334" rx="14" fill="#0b1222" stroke="#1e293b"/>
+  <text x="524" y="116" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#22d3ee">3D HOLOGRAPHIC THREAT RADAR</text>
+  <!-- Wireframe Sphere -->
+  <circle cx="702" cy="245" r="88" fill="none" stroke="#f43f5e" stroke-width="1.5" opacity="0.7"/>
+  <ellipse cx="702" cy="245" rx="88" ry="30" fill="none" stroke="#f43f5e" stroke-width="1.2" opacity="0.55"/>
+  <ellipse cx="702" cy="245" rx="88" ry="62" fill="none" stroke="#f43f5e" stroke-width="1.2" opacity="0.4"/>
+  <ellipse cx="702" cy="245" rx="34" ry="88" fill="none" stroke="#f43f5e" stroke-width="1.2" opacity="0.55"/>
+  <ellipse cx="702" cy="245" rx="64" ry="88" fill="none" stroke="#f43f5e" stroke-width="1.2" opacity="0.4"/>
+  <!-- Gyro Rings -->
+  <ellipse cx="702" cy="245" rx="124" ry="36" fill="none" stroke="#22d3ee" stroke-width="1.8" transform="rotate(-24 702 245)" opacity="0.8"/>
+  <ellipse cx="702" cy="245" rx="124" ry="36" fill="none" stroke="#38bdf8" stroke-width="1.4" transform="rotate(32 702 245)" opacity="0.55"/>
+  <circle cx="748" cy="202" r="5" fill="#f43f5e"/>
+  <circle cx="654" cy="274" r="5" fill="#f59e0b"/>
+  <text x="524" y="396" font-family="Consolas, monospace" font-size="11.5" fill="#f43f5e">CRITICAL THREAT LOCKED</text>
+  <text x="880" y="396" text-anchor="end" font-family="Consolas, monospace" font-size="11.5" fill="#34d399">B2C + B2B INR MODEL</text>
+</svg>

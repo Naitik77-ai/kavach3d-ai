@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="250" viewBox="0 0 880 250" role="img" aria-label="Kavach3D AI Quick Launch Guide">
+  <rect width="880" height="250" rx="14" fill="#040711" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="28" y="38" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#f8fafc">Launch Kavach3D AI in 3 Steps (Python 3.10+ • Zero Packages)</text>
+
+  <rect x="28" y="60" width="260" height="166" rx="12" fill="#0b1222" stroke="#22d3ee"/>
+  <text x="44" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#22d3ee">01 • DOWNLOAD</text>
+  <rect x="44" y="102" width="228" height="28" rx="6" fill="#16a34a"/>
+  <text x="158" y="120" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">&lt;&gt; Code → Download ZIP</text>
+  <text x="44" y="152" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#cbd5e1">Unzip folder, or clone via Git:</text>
+  <text x="44" y="172" font-family="Consolas, monospace" font-size="10.5" fill="#38bdf8">git clone https://github.com/</text>
+  <text x="44" y="188" font-family="Consolas, monospace" font-size="10.5" fill="#38bdf8">Naitik77-ai/kavach3d-ai.git</text>
+
+  <rect x="310" y="60" width="260" height="166" rx="12" fill="#0b1222" stroke="#3b82f6"/>
+  <text x="326" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#60a5fa">02 • START 3D STUDIO</text>
+  <rect x="326" y="104" width="228" height="54" rx="6" fill="#040711"/>
+  <text x="336" y="126" font-family="Consolas, monospace" font-size="11.5" fill="#34d399">python -m src.kavach3d.cli</text>
+  <text x="336" y="144" font-family="Consolas, monospace" font-size="11.5" fill="#34d399">  serve</text>
+  <text x="326" y="182" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#cbd5e1">Run tests anytime:</text>
+  <text x="326" y="202" font-family="Consolas, monospace" font-size="10.5" fill="#94a3b8">python -m unittest discover -s tests</text>
+
+  <rect x="592" y="60" width="260" height="166" rx="12" fill="#0b1222" stroke="#10b981"/>
+  <text x="608" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#34d399">03 • OPEN IN BROWSER</text>
+  <rect x="608" y="104" width="228" height="34" rx="6" fill="#040711" stroke="#22d3ee"/>
+  <text x="722" y="125" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#f8fafc">http://127.0.0.1:8070</text>
+  <text x="608" y="162" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#e2e8f0">• Drag &amp; rotate live 3D radar</text>
+  <text x="608" y="182" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#e2e8f0">• Test Digital Arrest &amp; UPI traps</text>
+  <text x="608" y="202" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#e2e8f0">• Explore ₹ Revenue simulator</text>
+</svg>

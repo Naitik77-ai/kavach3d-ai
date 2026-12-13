@@ -1,0 +1,6 @@
+[project]
+name = "kavach3d-ai"
+version = "1.0.0"
+description = "Real-time Indian Digital Arrest, Fake UPI, Phishing & Voice-Scam Defense Studio with 3D Interactive UI"
+requires-python = ">=3.10"
+license = { text = "MIT" }
